@@ -1,0 +1,208 @@
+@use "../utils/" as *;
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.stage__display {
+  position: fixed;
+  inset: 0;
+  z-index: $z-display;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.stage__display-word {
+  position: absolute;
+  font-family: $font-primary, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(10rem, 29vw, 31rem);
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  color: var(--color-ink);
+  will-change: transform, opacity;
+}
+
+.stage__display-word--top {
+  top: clamp(1rem, 2.8vh, 2.4rem);
+  left: clamp(0.8rem, 1.8vw, 2rem);
+}
+
+.stage__display-word--bottom {
+  right: clamp(0.8rem, 2.2vw, 2.4rem);
+  bottom: clamp(0.8rem, 2.4vh, 2.2rem);
+}
+
+.stage__editorial {
+  position: fixed;
+  top: clamp(1.25rem, 3.2vh, 2.4rem);
+  right: clamp(1.25rem, 2.4vw, 2.4rem);
+  z-index: $z-editorial;
+  width: min(29vw, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  color: var(--color-ink);
+}
+
+.stage__title,
+.stage__editorial .link {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.stage__copy {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--color-ink-muted);
+}
+
+.stage__caption {
+  position: fixed;
+  left: clamp(1.25rem, 2.4vw, 2.4rem);
+  bottom: clamp(1.25rem, 3.2vh, 2.4rem);
+  z-index: $z-editorial;
+  width: min(28vw, 280px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--color-ink);
+}
+
+.stage__caption-line {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.stage__caption-counter {
+  font-weight: 700;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav__name {
+  position: fixed;
+  left: clamp(1.25rem, 2.4vw, 2.4rem);
+  bottom: clamp(1.25rem, 3.2vh, 2.4rem);
+  z-index: $z-editorial;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.gallery {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $z-gallery;
+  width: clamp(250px, 29vw, 460px);
+  height: 100svh;
+  cursor: grab;
+  touch-action: none;
+
+  &:active,
+  &.is-dragging {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -4px;
+  }
+}
+
+.gallery__canvas-wrap {
+  width: 100%;
+  height: 100%;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.gallery__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 12px;
+  line-height: 1.5;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.stage__noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  text-align: center;
+}
+
+@include media("<=phone") {
+  .stage__display-word {
+    font-size: clamp(6rem, 30vw, 12rem);
+  }
+
+  .stage__editorial {
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    gap: 0.45rem;
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(6px);
+    padding: 0.75rem 0.85rem;
+  }
+
+  .stage__caption {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(6px);
+    padding: 0.6rem 0.85rem;
+  }
+
+  .nav__name {
+    left: 1rem;
+    bottom: 1rem;
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(6px);
+    padding: 0.45rem 0.65rem;
+  }
+
+  .gallery {
+    width: min(76vw, 340px);
+  }
+}
